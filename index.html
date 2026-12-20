@@ -96,7 +96,7 @@
     .sp-card {
       display: inline-flex; align-items: center; gap: 12px;
       align-self: flex-end; flex: 0 1 auto;
-      max-width: 400px; min-height: 62px;
+      max-width: 440px; min-height: 62px;
       padding: 10px 16px; border-radius: 16px;
       background: rgba(255, 255, 255, 0.10);
       border: 1px solid rgba(255, 255, 255, 0.26);
@@ -152,7 +152,7 @@
         <img class="sp-art" id="spArt" src="" alt="" />
         <span class="sp-text">
           <span class="sp-label"><span class="sp-dot"></span><span id="spLabel">Spotify</span></span>
-          <span class="sp-title" id="spTitle">CCemBoz bir şey dinlemiyor, garip….</span>
+          <span class="sp-title" id="spTitle">CCemBoz şuan bir şey dinlemiyor, garip…</span>
           <span class="sp-artist" id="spArtist"></span>
         </span>
       </a>
@@ -228,13 +228,13 @@
             card.classList.remove('is-playing');
             card.href = 'https://open.spotify.com';
             label.textContent = 'Spotify';
-            title.textContent = 'CCemBoz bir şey dinlemiyor, garip….';
+            title.textContent = 'CCemBoz şuan bir şey dinlemiyor, garip…';
             artist.textContent = '';
           }
         } catch {
           card.classList.remove('is-playing');
           label.textContent = 'Spotify';
-          title.textContent = 'CCemBoz bir şey dinlemiyor, garip….';
+          title.textContent = 'CCemBoz şuan bir şey dinlemiyor, garip…';
           artist.textContent = '';
         }
       }
