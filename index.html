@@ -56,8 +56,12 @@
       transition: transform 0.16s ease, opacity 0.16s ease, background 0.16s ease;
     }
     .pill:hover { transform: translateY(-2px); }
-    .p1 { background: #ffffff; color: #0b0e12; border: 1px solid #ffffff; }
-    .p1:hover { background: #eceae5; }
+    .p1 {
+      background: rgba(255,255,255,0.10); color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.34);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .p1:hover { background: rgba(255,255,255,0.20); }
     .p2 {
       background: rgba(255,255,255,0.10); color: #ffffff;
       border: 1px solid rgba(255,255,255,0.34);
@@ -72,7 +76,7 @@
     }
     .soc a:hover { opacity: 1; transform: translateY(-1px); }
     .panda-cursor {
-      position: fixed; top: 0; left: 0; z-index: 40;
+      position: fixed; top: 0; left: 0; z-index: 9999;
       width: 44px; height: 44px; border-radius: 50%;
       overflow: hidden; pointer-events: none;
       border: 1.5px solid rgba(255, 255, 255, 0.55);
@@ -117,7 +121,7 @@
   </div>
   <script>
     (() => {
-      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      if ('ontouchstart' in window && navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches) return;
       const el = document.getElementById('pandaCursor');
       let tx = -100, ty = -100, cx = -100, cy = -100, started = false, scale = 1, tScale = 1;
       const OFFSET = 22;
