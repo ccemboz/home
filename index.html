@@ -71,6 +71,24 @@
       text-decoration: none; transition: opacity 0.15s ease, transform 0.15s ease;
     }
     .soc a:hover { opacity: 1; transform: translateY(-1px); }
+    .panda-cursor {
+      position: fixed; top: 0; left: 0; z-index: 40;
+      width: 44px; height: 44px; border-radius: 50%;
+      overflow: hidden; pointer-events: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+      background: rgba(15, 18, 24, 0.55);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      opacity: 0; transform: translate3d(-100px, -100px, 0) scale(1);
+      transition: opacity 0.28s ease, transform 0.08s linear;
+      will-change: transform, opacity;
+    }
+    .panda-cursor.visible { opacity: 0.94; }
+    .panda-cursor.over-link { opacity: 0.38; }
+    .panda-cursor img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (hover: none), (pointer: coarse) {
+      .panda-cursor { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -94,5 +112,37 @@
       </div>
     </div>
   </main>
+  <div class="panda-cursor" id="pandaCursor" aria-hidden="true">
+    <img src="assets/panda-cursor.png" alt="" />
+  </div>
+  <script>
+    (() => {
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const el = document.getElementById('pandaCursor');
+      let tx = -100, ty = -100, cx = -100, cy = -100, started = false, scale = 1, tScale = 1;
+      const OFFSET = 22;
+
+      window.addEventListener('mousemove', (e) => {
+        tx = e.clientX + OFFSET;
+        ty = e.clientY + OFFSET;
+        if (!started) { cx = tx; cy = ty; started = true; }
+        el.classList.add('visible');
+        const over = !!e.target.closest('a, button');
+        el.classList.toggle('over-link', over);
+        tScale = over ? 0.65 : 1;
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', () => el.classList.remove('visible'));
+
+      function tick() {
+        cx += (tx - cx) * 0.14;
+        cy += (ty - cy) * 0.14;
+        scale += (tScale - scale) * 0.16;
+        el.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+  </script>
 </body>
 </html>
